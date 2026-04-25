@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanskar | Web Developer</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* LOADER */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader-text {
+  color: cyan;
+  font-size: 24px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {opacity: 0;}
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 25px;
+  background: rgba(30,41,59,0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+.logo 
+{ color: cyan; 
+font-weight: bold;
+text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.profile-img {
+  width: 130px;
+  border-radius: 50%;
+  box-shadow: 0 0 30px cyan;
+}
+
+.glow {
+  color: cyan;
+  text-shadow: 0 0 15px cyan;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  background: cyan;
+  color: black;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+/* SECTION */
+.section {
+  padding: 25px;
+  margin: 20px;
+  border-radius: 15px;
+  background: rgba(30,41,59,0.5);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PROJECTS */
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.project-card {
+  background: #111827;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  width: 220px;
+  text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #1e293b;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 12px;
+  border-radius: 50%;
+}
+.alu{
+  text-decoration: none;}
+html {
+  scroll-behavior:smooth;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">Loading...</div>
+</div>
+
+<nav>
+  <div class="logo"><center>SANSKAR</center></div>
+  <div><br><hr>
+    <a href="#Home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img src="p.png" class="profile-img">
+  <h1 class="glow">Hi, I'm Sanskar 👋</h1>
+  <p id="typing"></p>
+   <a href="https://wa.me/916268525566"class="btn">Hire Me</a>
+</div>
+
+<div class="section" id=about>
+  <h2 class="glow">About Me</h2>
+  <p>I create modern and responsive websites for businesses 🚀</p>
+  <p style="color: lightgray;">I build websites for local businesses 🚀</p>
+</div>
+
+<div class="section">
+  <h2 class="glow" id=Skills>Skills</h2>
+  <p>✔ HTML | CSS | JavaScript | Python</p>
+</div>
+
+<div class="section">
+  <h2 class="glow">Projects</h2>
+  <div class="projects">
+    <div class=project-card id=projects ><a class=alu href="https://krishnbaghel.github.io/MYFIRSTSITE/">Portfolio Website</a></div>
+    <div class="project-card"><a href="https://krishnbaghel.github.io/MY-SHOP-WEB/">Shop Website</a></div>
+    <div class="project-card"><a href >Gaming Page</a></div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <h2 class="glow">Contact</h2>
+  <p>📞<a href=tel:6268525566> 6268525566</a></p>
+  <p>📧 krishna1baghel272@gmail.com</p>
+</div>
+
+<footer>© 2026 Sanskar</footer>
+
+<a href="https://wa.me/916268525566" class="whatsapp">💬</a>
+
+<script>
+// LOADER
+window.onload = function() {
+  document.getElementById("loader").style.display = "none";
+};
+
+// TYPING EFFECT
+let text = "Web Developer | Gamer 🎮";
+let i = 0;
+function typing() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 50);
+  }
+}
+typing();
+
+// SCROLL ANIMATION
+window.addEventListener("scroll", () => {
+  let sections = document.querySelectorAll(".section");
+  sections.forEach(sec => {
+    let top = sec.getBoundingClientRect().top;
+    if (top < window.innerHeight - 50) {
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
